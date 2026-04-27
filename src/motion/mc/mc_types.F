@@ -31,7 +31,8 @@ MODULE mc_types
                                               force_env_p_type,&
                                               force_env_type,&
                                               use_fist_force,&
-                                              use_qs_force
+                                              use_qs_force,&
+                                              use_pwdft_force
    USE global_types,                    ONLY: global_environment_type
    USE input_constants,                 ONLY: do_fist,&
                                               do_qs
@@ -1109,6 +1110,8 @@ CONTAINS
          mc_input_file%in_use = use_fist_force
       CASE ("QS", "QUICKSTEP")
          mc_input_file%in_use = use_qs_force
+      CASE ("SIRIUS", "sirius")
+         mc_input_file%in_use = use_pwdft_force
       CASE default
          CPABORT('Cannot determine the type of force_env we are using (check METHOD)')
       END SELECT

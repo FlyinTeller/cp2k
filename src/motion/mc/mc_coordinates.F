@@ -96,7 +96,7 @@ CONTAINS
 
 ! initialize some stuff
       loverlap = .FALSE.
-      rmin = 1.28558315_dp ! 0.6 angstrom squared
+      rmin = 0.57137083_dp ! 0.4 angstrom squared
 
 ! get the particle coordinates and the cell length
       CALL force_env_get(force_env, cell=cell, subsys=oldsys)
